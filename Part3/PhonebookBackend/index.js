@@ -52,6 +52,26 @@ app.delete('/api/persons/:id', (request, response) => {
     response.status(204).end()
 })
 
+const generateRandomId = () => {
+    const maxRange = 1000000
+    return String(Math.floor(Math.random() * maxRange))
+}
+
+app.post('/api/persons', (request, response) => {
+    const body = request.body
+
+    const person = {
+        id: generateRandomId(),
+        name: body.name,
+        number: body.number
+    }
+
+    persons = persons.concat(person)
+
+    console.log(person)
+    response.json(person)
+})
+
 app.get('/info', (request, response) => {
     const dateAndTime = new Date()
     response.send(`<p>Phonebook has info for ${persons.length} people</p><p>${dateAndTime}</p>`)
